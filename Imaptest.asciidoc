@@ -1,0 +1,44 @@
+Welcome to the imaptest wiki!
+
+This version of imaptest has some enhancements.
+
+Metadata Extension
+
+We added support for METADATA (RFC 5464) queries.
+
+Search
+
+We added support for search queries
+
+Kafka / file out
+
+We added support to send imaptest msg/sec to a kafka server or 
+write the statistics directly to a file to send it later to kafka.
+
+= Profile configuration
+
+For full configuration option see the imap-profile.conf in the src directory or [dovecot's imaptest wiki](https://www.imapwiki.org/ImapTest).
+
+== new configuration options:
+
+==== influx_file_write
+
+==== influx_db_write
+
+==== client_id
+
+== user section:
+
+==== username_start_index
+
+==== mail_inbox_search_percentage
+
+==== user_file
+
+== client section:
+
+==== imap_search_query
+
+==== imap_metadata_extension
+
+
