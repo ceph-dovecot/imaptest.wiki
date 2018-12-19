@@ -19,11 +19,23 @@ write the statistics directly to a file to send it later to kafka.
 
 For full configuration option see the imap-profile.conf in the src directory or [dovecot's imaptest wiki](https://www.imapwiki.org/ImapTest).
 
-== new configuration options:
+== Configuration options:
 
 ==== influx_file_write
 
+define the file to write the statistics as webquery to.
+
+ influx_file_write=outfile
+
+ e.g: cat outfile: 
+ imaptest_msg,state=LOGIN,id=user1 value=33,avg_time_ms=73.2121
+ imaptest_msg,state=LIST,id=user1 value=33,avg_time_ms=6.0303
+
 ==== influx_db_write
+
+host and query for influx db write:
+
+ influx_db_write=http://192.168.178.22:8086/write?db=imaptest_time
 
 ==== client_id
 
@@ -31,14 +43,32 @@ For full configuration option see the imap-profile.conf in the src directory or 
 
 ==== username_start_index
 
-==== mail_inbox_search_percentage
+will skip the num username_start_index lines from the user file.
+
+ username_start_index=10
 
 ==== user_file
+
+ user_file=custom_user_file.txt
+
+ e.g. cat custom_user_file.txt
+ user1
+ user2
+ user3
+
+
+==== mail_inbox_search_percentage
+
+ mail_inbox_search_percentage=40
+
 
 == client section:
 
 ==== imap_search_query
 
+ imap_search_query=seen
+
 ==== imap_metadata_extension
 
-
+ imap_metadata_extension=private/vendor/test/view/$UID
+ 
